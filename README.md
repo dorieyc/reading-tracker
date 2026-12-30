@@ -1,0 +1,21 @@
+# Reading Circle
+
+A lightweight reading tracker for friends. Log pages and minutes for Kindle, paper, or audiobook sessions, then share a circle invite code to see everyone's activity update live.
+
+## Set up the shared app
+
+The app uses Supabase for email sign-in, shared storage, and live updates.
+
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql).
+3. Edit `config.example.js` with your project's **Project URL** and **anon/public key** from **Project Settings → API**.
+4. Serve this folder from a static web host (or locally with `python3 -m http.server 8000`) and open `index.html`.
+5. In Supabase **Authentication → URL Configuration**, add the app's URL to the allowed redirect URLs.
+6. Sign in with email. Create a circle and share its invite code with friends; they can join after signing in.
+
+The anon/public key is intended for browser use; database access is restricted by the row-level security policies in the SQL schema. Never put a Supabase service-role key in the app.
+
+## Using the tracker
+
+Add a reading session with the book title, pages, minutes, and format. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
+
