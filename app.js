@@ -33,15 +33,32 @@ function setAuthenticated(isAuthenticated) {
   document.querySelector("#sign-out").classList.toggle("hidden", !isAuthenticated);
 }
 
+
 function setDialogMode(mode) {
   dialogMode = mode;
   const creating = mode === "create";
-  document.querySelector("#dialog-title").textContent = creating ? "Create a circle" : "Join a circle";
+
+  document.querySelector("#dialog-title").textContent =
+    creating ? "Create a circle" : "Join a circle";
+
   document.querySelector("#create-fields").classList.toggle("hidden", !creating);
   document.querySelector("#join-fields").classList.toggle("hidden", creating);
-  document.querySelector("#circle-submit").textContent = creating ? "Create circle" : "Join circle";
-  document.querySelector("#switch-mode").textContent = creating ? "I have an invite code" : "Create a new circle";
+
+  document.querySelector("#circle-name").required = creating;
+  document.querySelector("#circle-name").disabled = !creating;
+
+  document.querySelector("#invite-code").required = !creating;
+  document.querySelector("#invite-code").disabled = creating;
+
+  document.querySelector("#circle-submit").textContent =
+    creating ? "Create circle" : "Join circle";
+
+  document.querySelector("#switch-mode").textContent =
+    creating ? "I have an invite code" : "Create a new circle";
+
   circleMessage.textContent = "";
+}
+
 }
 
 async function loadCircles(preferredId) {
