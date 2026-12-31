@@ -302,7 +302,30 @@ if (!config?.supabaseUrl || !config?.supabaseAnonKey
 } else {
   import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
     .then(({ createClient }) => {
-      supabase = createClient(config.supabaseUrl, config.supabaseAnonKey);
+    supabase = createClient(
+  config.supabaseUrl,
+  config.supabaseAnonKey,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: "implicit"
+    }
+  }
+);
+
+supabase.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    showMessage(authMessage, error.message, true);
+    console.error("Authentication error:", error);
+    return;
+  }
+
+  if (data.session?.user) {
+    initializeApp(data.session.user);
+  }
+});
       supabase.auth.onAuthStateChange((_event, session) => {
         window.setTimeout(() => {
           if (session?.user) initializeApp(session.user);
