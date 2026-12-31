@@ -191,7 +191,9 @@ document.querySelector("#sign-in-form").addEventListener("submit", async (event)
   showMessage(authMessage, "Sending your sign-in link…");
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.href }
+    options: {
+  emailRedirectTo: "https://dorieyc.github.io/reading-tracker/"
+}
   });
   showMessage(authMessage, error ? error.message : "Check your inbox for a sign-in link.", Boolean(error));
 });
