@@ -17,6 +17,65 @@ let activeCircleId;
 let realtimeChannel;
 let dialogMode = "create";
 let initializedUserId;
+let deferredInstallPrompt;
+
+const installButton = document.querySelector("#install-app");
+const installHelpDialog = document.querySelector("#install-help-dialog");
+const installHelpCopy = document.querySelector("#install-help-copy");
+
+function isStandaloneApp() {
+  return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+function isAppleMobileDevice() {
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function registerServiceWorker() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+      console.error("Could not register the service worker:", error);
+    });
+  }
+}
+
+window.addEventListener("load", registerServiceWorker);
+
+if (isStandaloneApp()) {
+  installButton.classList.add("hidden");
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = undefined;
+  installButton.classList.add("hidden");
+});
+
+function showInstallHelp() {
+  installHelpCopy.textContent = isAppleMobileDevice()
+    ? "On iPhone, open this page in Safari, tap Share, then choose Add to Home Screen. iOS does not let websites open this system action directly. After adding it, launch Reading Circle from its Home Screen icon."
+    : "Use your browser’s menu and choose Install app or Add to Home Screen. If your browser supports one-tap installation, use the Add to Home Screen button again when the install prompt is available.";
+  installHelpDialog.showModal();
+}
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showInstallHelp();
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = undefined;
+});
+
+document.querySelector("#close-install-help").addEventListener("click", () => installHelpDialog.close());
+document.querySelector("#dismiss-install-help").addEventListener("click", () => installHelpDialog.close());
 
 function showMessage(element, text, isError = false) {
   element.textContent = text;
@@ -311,6 +370,7 @@ if (!config?.supabaseUrl || !config?.supabaseAnonKey
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
+      storage: window.localStorage,
       flowType: "implicit"
     }
   }
