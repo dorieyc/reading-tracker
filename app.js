@@ -2,6 +2,9 @@ const config = window.READING_TRACKER_CONFIG;
 const authView = document.querySelector("#auth-view");
 const appView = document.querySelector("#app-view");
 const authMessage = document.querySelector("#auth-message");
+const signInForm = document.querySelector("#sign-in-form");
+const emailCodeForm = document.querySelector("#email-code-form");
+const emailCodeInput = document.querySelector("#email-code");
 const entryMessage = document.querySelector("#entry-message");
 const circleMessage = document.querySelector("#circle-message");
 const circleDialog = document.querySelector("#circle-dialog");
@@ -20,6 +23,7 @@ let activeCircleId;
 let realtimeChannel;
 let dialogMode = "create";
 let initializedUserId;
+let pendingEmail;
 let deferredInstallPrompt;
 
 const installButton = document.querySelector("#install-app");
@@ -281,10 +285,10 @@ async function initializeApp(user) {
   }
 }
 
-document.querySelector("#sign-in-form").addEventListener("submit", async (event) => {
+signInForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const email = new FormData(event.currentTarget).get("email").trim();
-  showMessage(authMessage, "Sending your sign-in link…");
+  const email = new FormData(signInForm).get("email").trim();
+  showMessage(authMessage, "Sending your sign-in email…");
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
@@ -292,7 +296,47 @@ document.querySelector("#sign-in-form").addEventListener("submit", async (event)
       shouldCreateUser: true
     }
   });
-  showMessage(authMessage, error ? error.message : "Check your inbox for a sign-in link.", Boolean(error));
+  if (error) {
+    showMessage(authMessage, error.message, true);
+    return;
+  }
+
+  pendingEmail = email;
+  signInForm.classList.add("hidden");
+  emailCodeForm.classList.remove("hidden");
+  emailCodeInput.focus();
+  showMessage(authMessage, "Check your email for a sign-in code, then enter it here.");
+});
+
+emailCodeForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!pendingEmail) return;
+
+  const verifyButton = emailCodeForm.querySelector('button[type="submit"]');
+  verifyButton.disabled = true;
+  showMessage(authMessage, "Verifying your code…");
+  const { data, error } = await supabase.auth.verifyOtp({
+    email: pendingEmail,
+    token: emailCodeInput.value.trim(),
+    type: "email"
+  });
+  verifyButton.disabled = false;
+  if (error) {
+    showMessage(authMessage, error.message, true);
+    return;
+  }
+
+  pendingEmail = undefined;
+  emailCodeForm.reset();
+  if (data.user) initializeApp(data.user);
+});
+
+document.querySelector("#use-different-email").addEventListener("click", () => {
+  pendingEmail = undefined;
+  emailCodeForm.reset();
+  emailCodeForm.classList.add("hidden");
+  signInForm.classList.remove("hidden");
+  showMessage(authMessage, "");
 });
 
 document.querySelector("#sign-out").addEventListener("click", async () => {
@@ -484,6 +528,10 @@ supabase.auth.getSession().then(({ data, error }) => {
           if (session?.user) initializeApp(session.user);
           else {
             initializedUserId = undefined;
+            pendingEmail = undefined;
+            emailCodeForm.reset();
+            emailCodeForm.classList.add("hidden");
+            signInForm.classList.remove("hidden");
             if (realtimeChannel) supabase.removeChannel(realtimeChannel);
             realtimeChannel = undefined;
             setAuthenticated(false);

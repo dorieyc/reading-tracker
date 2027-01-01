@@ -19,7 +19,16 @@ The anon/public key is intended for browser use; database access is restricted b
 
 ## Install on your device
 
-The app remembers your sign-in on the device and browser where you signed in; signing out clears that local session. Reading Circle is also a web app that can be installed from supported browsers. On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. iOS requires this browser action; a webpage cannot trigger it directly.
+The app remembers your sign-in in the browser or installed app where you signed in; signing out clears that local session. On iPhone, Safari and a Home Screen app have separate sign-ins. To stay signed in from the Home Screen, open the installed app, request a sign-in code there, and enter the code from your email in the app. Clicking the email link may open Safari instead, whose sign-in is separate.
+
+To use the code flow, update the Supabase **Authentication → Email Templates → Magic Link** template to display `{{ .Token }}` as the sign-in code, while keeping the confirmation link available for normal browser sign-in. For example:
+
+```html
+<p>Your sign-in code is {{ .Token }}</p>
+<p><a href="{{ .ConfirmationURL }}">Sign in with the link</a></p>
+```
+
+Reading Circle is also a web app that can be installed from supported browsers. On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. iOS requires this browser action; a webpage cannot trigger it directly.
 
 ## Using the tracker
 
