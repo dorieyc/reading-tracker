@@ -188,6 +188,39 @@ function renderEntry(entry) {
   time.textContent = `${entry.minutes} min`;
   total.append(amount, time);
 
+  if (entry.user_id === currentUser.id) {
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-entry";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete ${entry.title}`);
+    deleteButton.addEventListener("click", async () => {
+      if (!window.confirm(`Delete "${entry.title}"? This can't be undone.`)) return;
+
+      deleteButton.disabled = true;
+      showMessage(entryMessage, "Deleting your entry…");
+      try {
+        const { error } = await supabase
+          .from("reading_entries")
+          .delete()
+          .eq("id", entry.id)
+          .eq("user_id", currentUser.id);
+        if (error) {
+          showMessage(entryMessage, error.message, true);
+          return;
+        }
+
+        await loadEntries();
+        showMessage(entryMessage, "Reading entry deleted.");
+      } catch (error) {
+        showMessage(entryMessage, error.message, true);
+      } finally {
+        deleteButton.disabled = false;
+      }
+    });
+    total.append(deleteButton);
+  }
+
   item.append(avatar, copy, total);
   return item;
 }
@@ -196,7 +229,7 @@ async function loadEntries() {
   if (!activeCircleId) return;
   const { data, error } = await supabase
     .from("reading_entries")
-    .select("id, title, pages, minutes, format, chapter, reader_name, created_at")
+    .select("id, user_id, title, pages, minutes, format, chapter, reader_name, created_at")
     .eq("group_id", activeCircleId)
     .order("created_at", { ascending: false });
   if (error) throw error;

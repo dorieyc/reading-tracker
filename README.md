@@ -23,4 +23,4 @@ The app remembers your sign-in on the device and browser where you signed in; si
 
 ## Using the tracker
 
-Add a reading session with the book title, pages, minutes, and format. Audiobook sessions can also record a chapter name or timestamp. Use **Edit display name** to change the name shown to your circle; future sessions use the new name, while existing sessions keep the name recorded when they were added. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
+Add a reading session with the book title, pages, minutes, and format. Audiobook sessions can also record a chapter name or timestamp. Use **Edit display name** to change the name shown to your circle; future sessions use the new name, while existing sessions keep the name recorded when they were added. You can delete your own sessions from the activity list. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.

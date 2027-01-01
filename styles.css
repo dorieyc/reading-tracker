@@ -96,6 +96,9 @@ input::placeholder { color: #a4aaa2; }
 .activity-total { text-align: right; white-space: nowrap; }
 .activity-total strong { display: block; font-size: 12px; }
 .activity-total span { color: var(--muted); font-size: 10px; }
+.delete-entry { min-height: 32px; padding: 5px 0 0; border: 0; background: transparent; color: #ad4d3c; font-size: 10px; }
+.delete-entry:hover { text-decoration: underline; }
+.delete-entry:disabled { cursor: wait; opacity: .6; }
 .no-activity { padding: 38px 0; color: var(--muted); font-size: 13px; text-align: center; }
 .empty-state { margin: 25px 0; padding: 60px 20px; border: 1px dashed #d9dece; border-radius: 16px; background: rgba(255, 254, 250, .55); text-align: center; }
 .empty-mark { color: #9baa74; font-size: 30px; }
