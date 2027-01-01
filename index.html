@@ -106,6 +106,10 @@
                   <option value="paper">Paper</option>
                   <option value="audiobook">Audiobook</option>
                 </select>
+                <div id="audiobook-progress-field" class="hidden">
+                  <label for="audiobook-progress">Chapter / time</label>
+                  <input id="audiobook-progress" name="chapter" type="text" maxlength="160" placeholder="Chapter 12 or 1:23:45">
+                </div>
                 <button class="button button-primary" type="submit">Add to the circle <span aria-hidden="true">↗</span></button>
                 <p id="entry-message" class="message" aria-live="polite"></p>
               </form>

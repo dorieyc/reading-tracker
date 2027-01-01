@@ -171,7 +171,10 @@ function renderEntry(entry) {
   const meta = document.createElement("p");
   meta.className = "activity-meta";
   const date = new Date(entry.created_at);
-  meta.textContent = `${entry.reader_name} · ${formatLabels[entry.format]} · ${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+  const progress = entry.format === "audiobook" && entry.chapter?.trim()
+    ? ` · ${entry.chapter.trim()}`
+    : "";
+  meta.textContent = `${entry.reader_name} · ${formatLabels[entry.format]}${progress} · ${date.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
   copy.append(title, meta);
 
   const total = document.createElement("div");
@@ -190,7 +193,7 @@ async function loadEntries() {
   if (!activeCircleId) return;
   const { data, error } = await supabase
     .from("reading_entries")
-    .select("id, title, pages, minutes, format, reader_name, created_at")
+    .select("id, title, pages, minutes, format, chapter, reader_name, created_at")
     .eq("group_id", activeCircleId)
     .order("created_at", { ascending: false });
   if (error) throw error;
@@ -275,6 +278,8 @@ document.querySelector("#entry-form").addEventListener("submit", async (event) =
   const submit = event.currentTarget.querySelector('button[type="submit"]');
   submit.disabled = true;
   showMessage(entryMessage, "Saving your session…");
+  const format = form.get("format");
+  const chapter = format === "audiobook" ? form.get("chapter").trim() : "";
   const { error } = await supabase.from("reading_entries").insert({
     group_id: activeCircleId,
     user_id: currentUser.id,
@@ -282,7 +287,8 @@ document.querySelector("#entry-form").addEventListener("submit", async (event) =
     title: form.get("title").trim(),
     pages,
     minutes,
-    format: form.get("format")
+    format,
+    chapter
   });
   submit.disabled = false;
   if (error) {
@@ -294,6 +300,18 @@ document.querySelector("#entry-form").addEventListener("submit", async (event) =
   showMessage(entryMessage, "Added to your circle!");
   await loadEntries();
 });
+
+const formatSelect = document.querySelector("#format");
+const audiobookProgressField = document.querySelector("#audiobook-progress-field");
+
+function updateAudiobookField() {
+  const isAudiobook = formatSelect.value === "audiobook";
+  audiobookProgressField.classList.toggle("hidden", !isAudiobook);
+  document.querySelector("#audiobook-progress").disabled = !isAudiobook;
+}
+
+formatSelect.addEventListener("change", updateAudiobookField);
+updateAudiobookField();
 
 circleSelect.addEventListener("change", async (event) => {
   activeCircleId = event.target.value;

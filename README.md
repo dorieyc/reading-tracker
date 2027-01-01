@@ -1,6 +1,6 @@
 # Reading Circle
 
-A lightweight reading tracker for friends. Log pages and minutes for Kindle, paper, or audiobook sessions, then share a circle invite code to see everyone's activity update live.
+A lightweight reading tracker for friends. Log pages and minutes for Kindle, paper, or audiobook sessions, then share a circle invite code to see everyone's activity update live. Audiobook sessions can include a chapter or timestamp.
 
 ## Set up the shared app
 
@@ -21,4 +21,4 @@ The app remembers your sign-in on the device and browser where you signed in; si
 
 ## Using the tracker
 
-Add a reading session with the book title, pages, minutes, and format. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
+Add a reading session with the book title, pages, minutes, and format. Audiobook sessions can also record a chapter name or timestamp. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
