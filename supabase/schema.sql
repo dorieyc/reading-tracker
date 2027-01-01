@@ -24,9 +24,13 @@ create table if not exists public.reading_entries (
   pages integer not null default 0 check (pages between 0 and 100000),
   minutes integer not null default 0 check (minutes between 0 and 1440),
   format text not null check (format in ('kindle', 'paper', 'audiobook')),
+  chapter text,
   created_at timestamptz not null default now(),
   check (pages > 0 or minutes > 0)
 );
+
+alter table public.reading_entries
+  add column if not exists chapter text;
 
 create index if not exists reading_entries_group_created_idx
   on public.reading_entries (group_id, created_at desc);
