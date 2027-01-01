@@ -2,9 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f6f3eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Reading Circle">
     <title>Reading Circle</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="reading-circle-icon.svg">
     <link rel="stylesheet" href="styles.css">
     <script src="config.example.js"></script>
     <script type="module" src="app.js"></script>
@@ -16,6 +21,7 @@
           <span class="brand-icon" aria-hidden="true">R</span>
           <span>reading circle</span>
         </a>
+        <button id="install-app" class="button button-secondary" type="button">Add to Home Screen</button>
         <button id="sign-out" class="button button-quiet hidden" type="button">Sign out</button>
       </header>
 
@@ -29,6 +35,7 @@
           <button class="button button-primary" type="submit">Create account or sign in <span aria-hidden="true">→</span></button>
         </form>
         <p id="auth-message" class="message" aria-live="polite"></p>
+        <p class="device-note">Your sign-in is saved in this browser on this device. Sign out to remove it.</p>
       </section>
 
       <section id="app-view" class="hidden">
@@ -138,6 +145,15 @@
         <button id="circle-submit" class="button button-primary" type="submit">Create circle</button>
         <button id="switch-mode" class="button button-quiet" type="button">I have an invite code</button>
       </form>
+    </dialog>
+    <dialog id="install-help-dialog" aria-labelledby="install-help-title">
+      <div class="stack">
+        <button id="close-install-help" class="dialog-close" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">Keep Reading Circle close</p>
+        <h2 id="install-help-title">Add to your Home Screen</h2>
+        <p id="install-help-copy" class="install-help-copy"></p>
+        <button id="dismiss-install-help" class="button button-primary" type="button">Got it</button>
+      </div>
     </dialog>
   </body>
 </html>
