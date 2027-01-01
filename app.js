@@ -59,8 +59,6 @@ function setDialogMode(mode) {
   circleMessage.textContent = "";
 }
 
-}
-
 async function loadCircles(preferredId) {
   const { data, error } = await supabase
     .from("group_members")
@@ -192,8 +190,9 @@ document.querySelector("#sign-in-form").addEventListener("submit", async (event)
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
-  emailRedirectTo: "https://dorieyc.github.io/reading-tracker/"
-}
+      emailRedirectTo: "https://dorieyc.github.io/reading-tracker/",
+      shouldCreateUser: true
+    }
   });
   showMessage(authMessage, error ? error.message : "Check your inbox for a sign-in link.", Boolean(error));
 });
