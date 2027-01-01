@@ -8,6 +8,9 @@ const circleDialog = document.querySelector("#circle-dialog");
 const circleForm = document.querySelector("#circle-form");
 const circleSelect = document.querySelector("#circle-select");
 const activityList = document.querySelector("#activity-list");
+const displayNameDialog = document.querySelector("#display-name-dialog");
+const displayNameForm = document.querySelector("#display-name-form");
+const displayNameMessage = document.querySelector("#display-name-message");
 const formatLabels = { kindle: "Kindle", paper: "Paper", audiobook: "Audiobook" };
 
 let supabase;
@@ -83,7 +86,7 @@ function showMessage(element, text, isError = false) {
 }
 
 function userLabel(user) {
-  return user.user_metadata?.full_name || user.email?.split("@")[0] || "Reader";
+  return user.user_metadata?.full_name?.trim() || user.email?.split("@")[0] || "Reader";
 }
 
 function setAuthenticated(isAuthenticated) {
@@ -263,6 +266,44 @@ document.querySelector("#sign-out").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
   if (error) showMessage(entryMessage, error.message, true);
 });
+
+document.querySelector("#edit-display-name").addEventListener("click", () => {
+  document.querySelector("#display-name").value = userLabel(currentUser).slice(0, 80);
+  showMessage(displayNameMessage, "");
+  displayNameDialog.showModal();
+});
+
+displayNameForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const displayName = new FormData(displayNameForm).get("displayName").trim();
+  if (!displayName || displayName.length > 80) {
+    showMessage(displayNameMessage, "Your display name must be between 1 and 80 characters.", true);
+    return;
+  }
+
+  const submit = document.querySelector("#save-display-name");
+  submit.disabled = true;
+  showMessage(displayNameMessage, "Saving your name…");
+  try {
+    const { data, error } = await supabase.auth.updateUser({
+      data: { full_name: displayName }
+    });
+    if (error) {
+      showMessage(displayNameMessage, error.message, true);
+      return;
+    }
+
+    currentUser = data.user;
+    showMessage(entryMessage, "Display name updated. New sessions will use it.");
+    displayNameDialog.close();
+  } catch (error) {
+    showMessage(displayNameMessage, error.message, true);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+document.querySelector("#close-display-name-dialog").addEventListener("click", () => displayNameDialog.close());
 
 document.querySelector("#entry-form").addEventListener("submit", async (event) => {
   event.preventDefault();

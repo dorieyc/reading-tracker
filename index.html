@@ -46,6 +46,7 @@
           </div>
           <div class="circle-tools">
             <select id="circle-select" aria-label="Choose reading circle"></select>
+            <button id="edit-display-name" class="button button-quiet" type="button">Edit display name</button>
             <button id="manage-circles" class="button button-quiet" type="button">New / join</button>
             <button id="share-code" class="button button-secondary" type="button">Invite friends</button>
           </div>
@@ -148,6 +149,17 @@
         <p id="circle-message" class="message" aria-live="polite"></p>
         <button id="circle-submit" class="button button-primary" type="submit">Create circle</button>
         <button id="switch-mode" class="button button-quiet" type="button">I have an invite code</button>
+      </form>
+    </dialog>
+    <dialog id="display-name-dialog" aria-labelledby="display-name-title">
+      <form id="display-name-form" class="stack">
+        <button id="close-display-name-dialog" class="dialog-close" type="button" aria-label="Close">×</button>
+        <p class="eyebrow">Make it yours</p>
+        <h2 id="display-name-title">Edit display name</h2>
+        <label for="display-name">Name shown to your circle</label>
+        <input id="display-name" name="displayName" type="text" maxlength="80" autocomplete="nickname" required>
+        <p id="display-name-message" class="message" aria-live="polite"></p>
+        <button id="save-display-name" class="button button-primary" type="submit">Save name</button>
       </form>
     </dialog>
     <dialog id="install-help-dialog" aria-labelledby="install-help-title">

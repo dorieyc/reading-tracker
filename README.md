@@ -13,6 +13,8 @@ The app uses Supabase for email sign-in, shared storage, and live updates.
 5. In Supabase **Authentication → URL Configuration**, add the app's URL to the allowed redirect URLs.
 6. Sign in with email. Create a circle and share its invite code with friends; they can join after signing in.
 
+For an existing project, run [`supabase/migrations/20270101000000_add_reading_entry_chapter.sql`](supabase/migrations/20270101000000_add_reading_entry_chapter.sql) in the Supabase SQL Editor to add audiobook chapter support.
+
 The anon/public key is intended for browser use; database access is restricted by the row-level security policies in the SQL schema. Never put a Supabase service-role key in the app.
 
 ## Install on your device
@@ -21,4 +23,4 @@ The app remembers your sign-in on the device and browser where you signed in; si
 
 ## Using the tracker
 
-Add a reading session with the book title, pages, minutes, and format. Audiobook sessions can also record a chapter name or timestamp. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
+Add a reading session with the book title, pages, minutes, and format. Audiobook sessions can also record a chapter name or timestamp. Use **Edit display name** to change the name shown to your circle; future sessions use the new name, while existing sessions keep the name recorded when they were added. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
