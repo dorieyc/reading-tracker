@@ -15,7 +15,10 @@ The app uses Supabase for email sign-in, shared storage, and live updates.
 
 The anon/public key is intended for browser use; database access is restricted by the row-level security policies in the SQL schema. Never put a Supabase service-role key in the app.
 
+## Install on your device
+
+The app remembers your sign-in on the device and browser where you signed in; signing out clears that local session. Reading Circle is also a web app that can be installed from supported browsers. On iPhone, open the site in Safari, tap **Share**, then **Add to Home Screen**. iOS requires this browser action; a webpage cannot trigger it directly.
+
 ## Using the tracker
 
 Add a reading session with the book title, pages, minutes, and format. Your circle's logs and totals refresh automatically for everyone. Pages and minutes can be zero individually, but a session must include at least one.
-

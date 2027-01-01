@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Reading Circle",
+  "short_name": "Reading Circle",
+  "description": "Track your reading and share progress with friends.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#f6f3eb",
+  "icons": [
+    {
+      "src": "reading-circle-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
